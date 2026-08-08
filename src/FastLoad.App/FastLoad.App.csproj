@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF>
+  <OutputType>WinExe</OutputType>
+  <AssemblyName>FastLoad</AssemblyName>
+  <!-- ThemeMode is the .NET 10 WPF Fluent integration required to theme framework-owned
+       ComboBox popups, checkboxes, scrollbars, and other native surfaces consistently. -->
+  <NoWarn>$(NoWarn);WPF0001</NoWarn>
+ </PropertyGroup>
+ <ItemGroup><ProjectReference Include="../FastLoad.Core/FastLoad.Core.csproj" /><ProjectReference Include="../FastLoad.Infrastructure/FastLoad.Infrastructure.csproj" /></ItemGroup>
+</Project>

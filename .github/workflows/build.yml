@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.302
+      - run: dotnet restore FastLoad.sln
+      - name: Audit vulnerable packages
+        shell: pwsh
+        run: |
+          $audit = dotnet list FastLoad.sln package --vulnerable --include-transitive
+          $audit
+          if ($LASTEXITCODE -ne 0 -or ($audit -join "`n") -match 'has the following vulnerable packages') { exit 1 }
+      - run: dotnet build FastLoad.sln -c Release --no-restore
+      - name: Test with machine-readable results
+        shell: pwsh
+        run: dotnet test FastLoad.sln -c Release --no-build --results-directory artifacts/test-results --logger trx
+      - name: Enforce deterministic test gate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $total = 0
+          $passed = 0
+          $failed = 0
+          $skipped = 0
+          $files = @(Get-ChildItem artifacts/test-results -Filter *.trx -File -Recurse)
+          if ($files.Count -eq 0) { throw 'No TRX files were produced.' }
+          foreach ($file in $files) {
+            [xml]$trx = Get-Content $file.FullName -Raw
+            $counters = $trx.TestRun.ResultSummary.Counters
+            $total += [int]$counters.total
+            $passed += [int]$counters.passed
+            $failed += [int]$counters.failed
+            $skipped += [int]$counters.notExecuted
+          }
+          if ($total -lt 62 -or $passed -ne $total -or $failed -ne 0 -or $skipped -ne 0) {
+            throw "Test gate failed: total=$total passed=$passed failed=$failed skipped=$skipped; expected at least 62 with no failures or skips."
+          }

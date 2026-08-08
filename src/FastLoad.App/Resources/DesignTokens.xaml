@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Semantic color tokens: ThemeManager replaces these brushes at runtime. -->
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F5F7FB" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="#FFF0F4FA" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#FFE8EEF6" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ActiveCardBackgroundBrush" Color="#FFF7FBFF" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#FFD8E0EA" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FF172033" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FF526071" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF0067C0" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FF005AA8" />
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="#FFE5F2FC" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FFB42318" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#FF137A48" />
+    <SolidColorBrush x:Key="FocusBrush" Color="#FF005FB8" />
+    <SolidColorBrush x:Key="ThumbnailFallbackBrush" Color="#FFE7EDF5" />
+    <SolidColorBrush x:Key="StatusBackgroundBrush" Color="#FFE9F3FC" />
+
+    <CornerRadius x:Key="RadiusSmall">8</CornerRadius>
+    <CornerRadius x:Key="RadiusMedium">12</CornerRadius>
+    <CornerRadius x:Key="RadiusLarge">16</CornerRadius>
+    <Thickness x:Key="Space4">4</Thickness>
+    <Thickness x:Key="Space8">8</Thickness>
+    <Thickness x:Key="Space12">12</Thickness>
+    <Thickness x:Key="Space16">16</Thickness>
+    <Thickness x:Key="Space24">24</Thickness>
+    <Thickness x:Key="Space32">32</Thickness>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="ControlHeight">40</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=System.Runtime" x:Key="PrimaryControlHeight">44</sys:Double>
+    <Duration x:Key="MotionFast">0:0:0.12</Duration>
+    <Duration x:Key="MotionNormal">0:0:0.18</Duration>
+</ResourceDictionary>

@@ -1,0 +1,23 @@
+# Local SDK, NuGet, IDE, and build output
+.dotnet/
+.dotnet-cli/
+.nuget-packages/
+.dotnet-install.ps1
+**/bin/
+**/obj/
+.vs/
+
+# Generated diagnostics, test state, downloads, and release packages
+artifacts/
+diagnostics/
+*.trx
+*.log
+*.part
+
+# Pinned metadata/licenses remain source-controlled; binaries are fetched by scripts.
+vendor/runtime/
+
+# User-specific data
+*.user
+*.suo
+*.cache
