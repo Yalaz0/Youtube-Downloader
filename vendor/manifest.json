@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "retrievedOn": "2026-08-07",
+  "retrievedOn": "2026-12-08",
   "binaries": [
     {
       "name": "yt-dlp",
-      "version": "2026.07.04",
+      "version": "2026.12.06",
       "sourceProject": "yt-dlp/yt-dlp",
       "sourceUrl": "https://github.com/yt-dlp/yt-dlp",
-      "downloadUrl": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.07.04/yt-dlp.exe",
-      "sha256": "52fe3c26dcf71fbdc85b528589020bb0b8e383155cfa81b64dd447bbe35e24b8",
+      "downloadUrl": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe",
+      "sha256": "ac8abef21e2c2a6a341cff7969b05497aad40390b22beb5ab1bd1cdcf8792df5",
       "license": "Unlicense plus bundled third-party licenses",
       "kind": "file",
       "targetRuntimePath": "tools/yt-dlp.exe"
     },
     {
       "name": "FFmpeg",
-      "version": "N-125978-g95c43d7df7",
-      "sourceProject": "FFmpeg/FFmpeg; Windows build by BtbN/FFmpeg-Builds",
-      "sourceUrl": "https://github.com/BtbN/FFmpeg-Builds/tree/autobuild-2026-08-06-13-39",
-      "downloadUrl": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-08-06-13-39/ffmpeg-N-125978-g95c43d7df7-win64-lgpl.zip",
-      "sha256": "79ab2838ff13a71df85ba452d633b964fe5cc681f7eccb1f3e873649974fbe1f",
-      "license": "LGPL-2.1-or-later (BtbN LGPL variant)",
+      "version": "n9.1-12-g79619c55e3",
+      "sourceProject": "FFmpeg/FFmpeg; Windows build by FFmpeg-Builds/FFmpeg-Builds (formerly BtbN/FFmpeg-Builds)",
+      "sourceUrl": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/autobuild-2026-12-07-13-42",
+      "downloadUrl": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-07-13-42/ffmpeg-n9.1-12-g79619c55e3-win64-lgpl-9.1.zip",
+      "sha256": "4804a168093f1b10f9cd63317a2be51a4ea93cf38bea17b6ce5df3e2901b4522",
+      "license": "LGPL-2.1-or-later (FFmpeg-Builds LGPL variant)",
       "kind": "archive",
       "targetRuntimePath": "tools",
       "includedFiles": [
@@ -38,38 +38,40 @@
       "license": "MIT",
       "kind": "archive",
       "targetRuntimePath": "tools",
-      "includedFiles": ["deno.exe"]
+      "includedFiles": [
+        "deno.exe"
+      ]
     }
   ],
   "licenseFiles": [
     {
       "name": "yt-dlp Unlicense",
-      "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.07.04/LICENSE",
+      "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.12.06/LICENSE",
       "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
       "target": "yt-dlp-LICENSE.txt"
     },
     {
       "name": "yt-dlp bundled third-party licenses",
-      "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.07.04/THIRD_PARTY_LICENSES.txt",
-      "sha256": "b085c65586a953cdb4b13c6390d63ec984d66912e4b6a19e66ba3582f2ed104b",
+      "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.12.06/THIRD_PARTY_LICENSES.txt",
+      "sha256": "510233b06ab5222b087d3384ac82ee3f369fde9991fb71e08175d88b72383584",
       "target": "yt-dlp-THIRD_PARTY_LICENSES.txt"
     },
     {
       "name": "FFmpeg LGPL 2.1",
-      "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/95c43d7df7/COPYING.LGPLv2.1",
+      "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/n9.1/COPYING.LGPLv2.1",
       "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
       "target": "FFmpeg-COPYING.LGPLv2.1.txt"
     },
     {
       "name": "FFmpeg licensing notice",
-      "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/95c43d7df7/LICENSE.md",
-      "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+      "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/n9.1/LICENSE.md",
+      "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
       "target": "FFmpeg-LICENSE.md"
     },
     {
       "name": "BtbN build scripts license",
-      "url": "https://raw.githubusercontent.com/BtbN/FFmpeg-Builds/autobuild-2026-08-06-13-39/LICENSE",
-      "sha256": "c1b3cc7eec42bd9c4f6247169bb887b4a9bc904abfd2a7f7f9231ed357844993",
+      "url": "https://raw.githubusercontent.com/FFmpeg-Builds/FFmpeg-Builds/autobuild-2026-12-07-13-42/LICENSE",
+      "sha256": "3a8df6889e4d5487b75f58326ef816df31ea49649d8f7146efda860b8167a964",
       "target": "BtbN-FFmpeg-Builds-LICENSE.txt"
     },
     {

@@ -601,8 +601,15 @@ public sealed class YtDlpMediaDownloadEngine(IProcessRunner runner, ToolLocator 
 
     private static bool IsMp4CompatibleVideo(MediaFormatMetadata format)
     {
-        if (format.Extension?.Equals("mp4", StringComparison.OrdinalIgnoreCase) != true) return false;
         var codec = format.VideoCodec ?? string.Empty;
+        // YouTube serves most 2160p/4320p video only as VP9 in WebM. FFmpeg can stream-copy VP9
+        // into MP4 without re-encoding, so it is accepted here to unlock 4K/8K at source quality.
+        if (format.Extension?.Equals("webm", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            return codec.StartsWith("vp9", StringComparison.OrdinalIgnoreCase) ||
+                   codec.StartsWith("vp09", StringComparison.OrdinalIgnoreCase);
+        }
+        if (format.Extension?.Equals("mp4", StringComparison.OrdinalIgnoreCase) != true) return false;
         return codec.StartsWith("avc1", StringComparison.OrdinalIgnoreCase) ||
                codec.StartsWith("h264", StringComparison.OrdinalIgnoreCase) ||
                codec.StartsWith("hev1", StringComparison.OrdinalIgnoreCase) ||

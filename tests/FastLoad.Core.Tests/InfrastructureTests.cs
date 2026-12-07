@@ -135,14 +135,14 @@ public sealed class DownloadEngineLifecycleTests : IDisposable
         Assert.Equal("Creator", metadata.Uploader);
         Assert.Equal(42.5, metadata.DurationSeconds);
         Assert.Equal("https://i.ytimg.com/example.jpg", metadata.ThumbnailUrl);
-        Assert.Equal([1080, 720], metadata.AvailableVideoHeights);
+        Assert.Equal([2160, 1080, 720], metadata.AvailableVideoHeights);
         Assert.Equal(5, metadata.Formats!.Count);
         Assert.True(File.Exists(result.FinalPath));
-        Assert.Contains(updates, x => x.DownloadedBytes == 50 && x.TotalBytes == 100);
+        Assert.Contains(updates, x => x.DownloadedBytes == 50 && x.TotalBytes == 180);
         Assert.Contains(updates, x => x.Status == "postprocessing");
         Assert.Contains("--ffmpeg-location", runner.DownloadArguments);
         Assert.Contains("--merge-output-format", runner.DownloadArguments);
-        Assert.Contains("137+140", runner.DownloadArguments);
+        Assert.Contains("313+140", runner.DownloadArguments);
     }
 
     [Fact]
@@ -217,7 +217,7 @@ public sealed class DownloadEngineLifecycleTests : IDisposable
             var outputDirectory = args[Array.IndexOf(args, "--paths") + 1];
             var finalPath = Path.Combine(outputDirectory, $"Test video [dQw4w9WgXcQ]{finalExtension}");
             File.WriteAllBytes(finalPath, [0x00]);
-            stdout?.Invoke("__FASTLOAD_PROGRESS__{\"status\":\"downloading\",\"downloaded_bytes\":50,\"total_bytes\":80,\"speed\":10,\"eta\":5,\"filename\":\"video.part\",\"format_id\":\"137\"}");
+            stdout?.Invoke("__FASTLOAD_PROGRESS__{\"status\":\"downloading\",\"downloaded_bytes\":50,\"total_bytes\":160,\"speed\":10,\"eta\":5,\"filename\":\"video.part\",\"format_id\":\"313\"}");
             stdout?.Invoke("__FASTLOAD_POSTPROCESS__{\"status\":\"started\",\"postprocessor\":\"Merger\"}");
             stdout?.Invoke("__FASTLOAD_FINAL__" + JsonSerializer.Serialize(new { filepath = finalPath }));
             return Task.FromResult(new ProcessResult(0, [], []));
